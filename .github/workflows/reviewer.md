@@ -46,7 +46,12 @@ models:
   providers:
     openai:
       models: {"openai/publishers/prelude-maas/models/gemma4": {"cost": {"cache_read": "0.0000002", "input": "0.000002", "output": "0.000011"}}, "openai/publishers/prelude-maas/models/glm-53-flash": {"cost": {"cache_read": "0.0000002", "input": "0.000002", "output": "0.000011"}}, "openai/publishers/prelude-maas/models/nemotron-cascade-2-30b": {"cost": {"cache_read": "0.0000002", "input": "0.000002", "output": "0.000011"}}, "openai/publishers/prelude-maas/models/qwen38-27b": {"cost": {"cache_read": "0.0000002", "input": "0.000002", "output": "0.000011"}}, "publishers/prelude-maas/models/gemma4": {"cost": {"cache_read": "0.0000002", "input": "0.000002", "output": "0.000011"}}, "publishers/prelude-maas/models/glm-53-flash": {"cost": {"cache_read": "0.0000002", "input": "0.000002", "output": "0.000011"}}, "publishers/prelude-maas/models/nemotron-cascade-2-30b": {"cost": {"cache_read": "0.0000002", "input": "0.000002", "output": "0.000011"}}, "publishers/prelude-maas/models/qwen38-27b": {"cost": {"cache_read": "0.0000002", "input": "0.000002", "output": "0.000011"}}}
+# D-151: one group per pull request, for pushes and re-review dispatches alike. gh-aw's default keyed dispatches on
+# the ref, so re-reviewing one pull request cancelled the re-review of another (sandbox, 2026-12-22). A newer run for
+# the same pull request still replaces an older one: its verdict would be for a stale head.
 concurrency:
+  group: gh-aw-${{ github.workflow }}-pr-${{ github.event.pull_request.number || inputs.pull_request_number }}
+  cancel-in-progress: true
   job-discriminator: ${{ github.run_id }}
 tools:
   github:
